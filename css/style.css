@@ -1,0 +1,30 @@
+body{
+    background-color: #60578f;
+    font-family: "MedievalSharp";
+}
+h1, p{
+    text-align: center;
+}
+
+h1{
+    background-color: #d698ca;
+    width: 45%;
+    margin-left: 27.5%;
+    padding: 1%;
+    border: 1px solid #E6CFCF;
+    border-radius: 20px;
+    margin-top: 2%;
+    color: #330832;
+}
+
+p{
+    font-family: "Lexend Deca";
+    background-color: #d9ac68;
+    width: 45%;
+    margin-left: 27.5%;
+    padding: 1%;
+    border: 1px solid #E6CFCF;
+    border-radius: 20px;
+    margin-top: 2%;
+    color: #330832;
+}

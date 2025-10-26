@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Daniel Le">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Lexend+Deca&family=MedievalSharp">
+    <link href="css/style.css" rel="stylesheet" type="text/css">
+    
+    <title>Magic Eight Ball</title>
+  </head>
+  <body>
+    <h1>Magic Eight Ball</h1>
+    <p id="output"></p>
+
+    <script>
+        let response = ['Most Definitely!!', 'That will never happen!!', 'It is for sure!!', 'It doesn\'t look so good right now!!', 'Ask me again!!', 'What do you think? Sike. Why not!!', 'Everything points to absolutely not', 'Response can\'t be read, go again'];
+        let question;
+        let random;
+        let again = true;
+        let magicResponse;
+        let playAgain;
+
+        do{
+            // Initialize Random Number
+            random = Math.floor(Math.random()*8);
+
+            // allow user to ask their question
+            question = prompt('What would you like to ask the Magic Eight Ball today?\nYes or No question only');
+
+            // validate question input. If it is null or 
+            if (question === null || question.trim() === ''){
+                alert('Invalid Input. \nPlease Press F5 to Try Again.');
+                document.getElementById('output').innerHTML = 'Invalid Input. <br>Please Press F5 to Try Again.'
+                break;
+            }
+            else{
+                console.log(question);
+                magicResponse = response[random];
+                alert('The Magical Response was ' + magicResponse);
+                console.log(magicResponse);
+                document.getElementById('output').innerHTML = 'Your question was ' + question + 
+                                                              '<br>Your Magic Response was ' + magicResponse;
+            }
+
+            // Ask the user if they would like to ask another question
+            playAgain = prompt('Would you like to ask another question, Yes or No?');
+
+            // If the user hit cancel
+            if (playAgain === null){
+                alert('Invalid Input. \nPlease Press F5 to Try Again.');
+                document.getElementById('output').innerHTML = 'Invalid Input. <br>Please Press F5 to Try Again.'
+                break;
+            }
+
+            // If they say yes, continue the loop
+            else if (playAgain.toLowerCase() === 'yes'){
+                again = true;
+            }
+
+            // If they say no, stop the loop
+            else if (playAgain.toLowerCase() === 'no'){
+                again = false
+            }
+
+            // Otherwise, any invalid input that is not yes or no, throw an error
+            else{
+                alert('Invalid Input. \nPlease Press F5 to Try Again.');
+                document.getElementById('output').innerHTML = 'Invalid Input. <br>Please Press F5 to Try Again.'
+                break;
+            }
+
+        }while (again === true);
+    </script>
+ </body>
+</html>
